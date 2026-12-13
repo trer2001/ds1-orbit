@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#030508"><title>DS-1 • Звезда смерти</title>
+<meta name="description" content="Облетите Звезду смерти, загляните в ангар 327 и пройдите по мосту к залу совета. Интерактивная 3D-реконструкция DS-1.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Звезда смерти • Интерактивный облёт DS-1">
+<meta property="og:description" content="Исследуйте станцию снаружи и изнутри. Восемь ракурсов, свободный полёт и кинематографический тур.">
+<meta property="og:image" content="https://trer2001.github.io/ds1-orbit/orbit.jpg"><meta property="og:url" content="https://trer2001.github.io/ds1-orbit/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="./model.bin" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="./hull.png" as="image"><link rel="preload" href="./detail.png" as="image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%23c3ceda'/%3E%3Cpath fill='%23131518' d='M1 20h38v3H1z'/%3E%3Ccircle cx='14' cy='12' r='6' fill='%233a4150'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{overflow:hidden;margin:0;width:100%;height:100%;background:#030408;color:#f8fafc;font-family:'Segoe UI',Arial,sans-serif;user-select:none;touch-action:none}body{--a:#ffab65;--f:#111419b3;--line:#f4f6fb35;--bar:clamp(16px,2.4vw,47px)}
+canvas{display:block;width:100%;height:100%;outline:0;cursor:grab}canvas:active{cursor:grabbing}button{background:none;color:inherit;font:inherit;cursor:pointer;border:none;padding:0;transition:border-color .2s,background .2s,color .2s,opacity .2s,transform .2s}button:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:4px}svg{height:20px;width:20px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}.row,button{display:flex;align-items:center;justify-content:center}header,footer{position:absolute;left:0;right:0;z-index:2;display:flex;align-items:center;pointer-events:none;transition:opacity .32s,transform .32s}header{top:0;justify-content:space-between;padding:var(--bar);background:linear-gradient(180deg,#02050ad9,transparent)}header>* ,footer>*{pointer-events:auto}
+#home{gap:15px;text-align:left}#home svg{width:49px;height:49px;stroke-width:1.35}h1{font-size:clamp(14px,1.3vw,21px);line-height:1.16;font-weight:600;letter-spacing:.155em;margin:0 0 7px}.sub{color:#bdc8d7;display:flex;align-items:center;font:500 11px/1.1 Consolas,monospace;letter-spacing:.14em;text-transform:uppercase}.sub b{margin:0 11px;height:1px;width:21px;background:#a5b2bf80}.sub i{display:block;width:5px;height:5px;background:var(--a);border-radius:8px;margin-right:8px;box-shadow:0 0 9px #ffa7588a}.tools{gap:9px}.control,#return{width:42px;height:42px;background:#10141a96;border-radius:26px;border:1px solid var(--line);backdrop-filter:blur(16px);color:#e1e6ee}.control:hover,#return:hover{background:#242931e8;border-color:#fff9}.control[aria-pressed=true]{color:var(--a);border-color:#f6b77780}.primary{background:#f4f5f7;color:#0c0f13;border:1px solid white;padding:0 19px;font-weight:600;height:42px;gap:8px;border-radius:25px;font-size:14px;margin-right:7px}.primary svg{height:15px;width:15px;fill:currentColor}.primary:hover{color:#000;background:#ffd6b3;border-color:#ffd6b3}.sep{width:1px;height:22px;background:#ffffff30;margin:0 4px}
+footer{bottom:0;padding:52px 0 clamp(16px,2.45vh,32px);flex-direction:column;justify-content:flex-end;gap:17px;background:linear-gradient(0deg,#02050be8,#02050b70 61%,transparent)}nav{display:flex;align-items:center;justify-content:flex-start;gap:9px;overflow-x:auto;max-width:100%;padding:6px 15px;scrollbar-width:none;touch-action:pan-x}.scene{position:relative;display:block;width:clamp(104px,9vw,162px);height:clamp(61px,8.35vh,95px);flex-shrink:0;border:1px solid #eef5ff4a;border-radius:9px;overflow:hidden;background:linear-gradient(0deg,#050912fa,transparent 90%) center/cover,var(--pic) center/cover;box-shadow:0 3px 14px #0005;text-shadow:0 2px 6px black}.scene::after{content:'';position:absolute;inset:0;background:#0b0e161c;border-radius:inherit}.scene:hover{transform:translateY(-3px);border-color:#fff}.scene[aria-current=true]{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 0 19px #ed93422e}.scene[aria-current=true]::after{background:linear-gradient(0deg,#a465201f,transparent)}.scene[aria-current=true] small{color:#ffd4aa}.scene b,.scene small{position:absolute;left:10px;z-index:2}.scene b{font-size:13px;font-weight:600;bottom:8px}.scene small{font:11px Consolas,monospace;color:#e5e9f1;top:7px;letter-spacing:.1em}.scene[aria-current=true]:before{content:'';position:absolute;right:11px;top:12px;width:6px;height:6px;border-radius:50%;background:#ffb36b;box-shadow:0 0 7px #ff983b}
+#tips{gap:24px;color:#c0c6ce;font-size:12px;font-weight:400;text-shadow:0 2px 5px #000}#tips span,#tips button{display:flex;align-items:center;gap:8px}#tips button{color:#e0e5ed}#tips svg{height:16px;width:16px}#tips button:hover{color:var(--a)}kbd{font:11px/1.25 Consolas,monospace;border:1px solid #ffffff47;padding:3px 6px;border-radius:5px;color:#fff}
+#return{opacity:0;visibility:hidden;position:absolute;z-index:4;right:20px;top:20px}body.bare #return{visibility:visible;opacity:.38}body.bare #return:hover{opacity:1}body.bare.still #return{opacity:0}body.bare.still canvas{cursor:none}
+body.bare header,body.bare footer,body.play footer,body.play #home{opacity:0;visibility:hidden}body.play header{justify-content:flex-end;background:none}body.play .aux{display:none}body.play.still header,body.play.still #timeline{opacity:0;pointer-events:none}body.play.still canvas{cursor:none}
+#timeline{display:none;position:absolute;bottom:24px;left:calc(50% - min(42vw,330px));width:min(84vw,660px);background:#070c12c9;padding:12px 20px;z-index:2;border:1px solid var(--line);border-radius:24px;align-items:center;gap:15px;font:12px Consolas,monospace;transition:opacity .3s}body.play #timeline{display:flex}input[type=range]{accent-color:var(--a);width:100%;cursor:pointer;height:10px}#timeline button svg{width:16px;height:16px;fill:currentColor}
+dialog{background:linear-gradient(135deg,#171d26f7,#0b0d12f7);color:white;max-width:min(95vw,480px);width:100%;border:1px solid #b1c6df4a;border-radius:18px;padding:26px 28px;box-shadow:0 24px 80px #000c;backdrop-filter:blur(24px);max-height:90vh;touch-action:pan-y}dialog::backdrop{background:#03050a8c;backdrop-filter:blur(6px)}h2{font-size:21px;font-weight:550;margin:0}dialog .row{justify-content:space-between}dialog .control{height:32px;width:32px}dl{font-size:14px;color:#d4dbe3}dl .row{border-bottom:1px solid #fff2;padding:8px 0}dd{margin:0}dialog p{font-size:13px;color:#aab5c5;line-height:1.5;margin:12px 0 0}select{font:14px 'Segoe UI';color:#eef2f6;background:#171c24;border-radius:6px;border:1px solid #fff3;padding:6px;max-width:55%}label{font-size:14px}.options{display:grid;grid-template-columns:145px 1fr;gap:13px;align-items:center;margin:15px 0}.options select{max-width:100%}
+#boot{position:absolute;inset:0;background:#04060a;display:grid;place-content:center;text-align:center;z-index:20;transition:opacity .55s;pointer-events:none}#boot b{letter-spacing:.24em;font-size:17px}#boot span{color:#afbbc9;font-size:14px;margin-top:8px}#boot hr{position:relative;height:1px;overflow:hidden;border:none;width:200px;background:#ffffff25;margin:18px auto 0}#boot hr:after{content:'';display:block;background:var(--a);width:50%;height:1px;animation:load 1.5s ease-in-out infinite alternate}@keyframes load{from{transform:translateX(-20%)}to{transform:translateX(120%)}}#note{position:absolute;top:16%;left:50%;transform:translateX(-50%);z-index:1;pointer-events:none;opacity:0;transition:opacity .23s;text-align:center;border-radius:25px;padding:9px 16px;font-size:13px;white-space:nowrap;background:#05080dcc;color:#e5ebf2}
+@media(max-width:850px){.tools{gap:6px}.control{width:37px;height:37px}.primary{height:37px;padding:0 13px;margin:0}#home{gap:10px}#home svg{width:40px;height:40px}.sub{font-size:10px}.scene{width:99px;height:62px}nav{gap:8px}#tips{gap:11px}.sep{display:none}}
+@media(max-width:670px){h1{font-size:11px;letter-spacing:.1em}.sub{font-size:9px;letter-spacing:.06em}.sub b{width:11px;margin:0 6px}#home svg{display:none}.primary{width:37px;padding:0}.primary span,#tips>span,.tools #full{display:none}.tools svg{width:17px}#tips{gap:14px}#tips button{font-size:12px}.tools{gap:4px}header{padding:16px 10px 24px 14px}footer{gap:8px;padding-bottom:max(14px,env(safe-area-inset-bottom))}dialog{padding:19px}dl{font-size:13px}#note{font-size:11px}}
+@media(max-height:550px){.scene{height:48px;width:94px}.scene small{display:none}header{padding:11px 19px 24px}footer{padding-bottom:6px;gap:3px}#tips{display:none}#home svg{height:32px}h1{font-size:12px;margin-bottom:4px}}
+.scene{scroll-margin:7px}
+#touch{display:none}
+@media(pointer:coarse){
+ #touch{display:grid;grid-template-columns:repeat(3,43px);gap:4px;position:absolute;bottom:140px;left:15px}
+ #touch button{width:43px;height:43px;font-size:19px;border-radius:12px;background:#0b0f17a8;border:1px solid #ffffff50}
+ #touch button:active{background:#ffab65a6}
+ body.bare #touch,body.play #touch,#tips{display:none}
+}
+@media(pointer:coarse) and (max-height:550px){#touch{bottom:68px}}
+</style></head>
+<body>
+<canvas tabindex="0" aria-label="Трёхмерная модель станции"></canvas>
+<header><button id="home" title="На орбиту (1)">
+<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20.5"/><path d="M4 23h40M4 26h40M9 10.4h6M5 17h4M25 14h13M29 17h13M8 36h17m4 0h8M5 30h12m4 0h12M15 40h21M21 7h12M7 20h21"/><circle cx="17.1" cy="14.8" r="5.6"/><path d="M13.5 15a3.6 3.6 0 0 1 4-3.6"/></svg>
+<div><h1>ЗВЕЗДА СМЕРТИ</h1><div class="sub"><i></i>DS–1<b></b><span id="place">Орбита</span></div></div></button>
+<div class="tools row">
+<button class="primary" id="tour" title="Автоматический облёт (Пробел)"><svg viewBox="0 0 24 24"><path d="M6 3L21 12 6 21Z"/></svg><span>Автооблёт</span></button>
+<button class="control" id="sound" title="Звук (M)" aria-label="Звук" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path id="wave" d="M16 10l5 5m0-5-5 5"/></svg></button>
+<button class="control aux" id="help" title="Управление и настройки (?)" aria-label="Управление и настройки"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.4 2.7C12.2 12.35 12 13 12 14m0 2.5v.1"/></svg></button>
+<button class="control aux" id="hide" title="Скрыть интерфейс (H)" aria-label="Скрыть интерфейс"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M9 6q7-3 13 6l-3 3m-3 3Q8 21 2 12l4-5M9 9a4 4 0 0 0 6 6"/></svg></button>
+<button class="control" id="full" title="Полный экран (F)" aria-label="Полный экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div></header>
+<button id="return" title="Показать интерфейс (H)" aria-label="Показать интерфейс"><svg viewBox="0 0 24 24"><path d="M2 12Q12-2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<footer><nav aria-label="Локации">
+<button class="scene" style="--pic:url('thumb0.jpg')" title="Орбита (1)"><small>01</small><b>Орбита</b></button>
+<button class="scene" style="--pic:url('thumb1.jpg')" title="Поверхность (2)"><small>02</small><b>Поверхность</b></button>
+<button class="scene" style="--pic:url('thumb2.jpg')" title="Шлюз (3)"><small>03</small><b>Шлюз</b></button>
+<button class="scene" style="--pic:url('thumb3.jpg')" title="Ангар 327 (4)"><small>04</small><b>Ангар 327</b></button>
+<button class="scene" style="--pic:url('thumb4.jpg')" title="Коридор (5)"><small>05</small><b>Коридор</b></button>
+<button class="scene" style="--pic:url('thumb5.jpg')" title="Шахта (6)"><small>06</small><b>Шахта</b></button>
+<button class="scene" style="--pic:url('thumb6.jpg')" title="Зал совета (7)"><small>07</small><b>Зал совета</b></button>
+<button class="scene" style="--pic:url('thumb7.jpg')" title="Разрез (8)"><small>08</small><b>Разрез</b></button>
+</nav><div class="row" id="tips">
+<span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 2v8H5"/></svg><span id="look">Вращать</span></span><span><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>Приблизить</span>
+<button id="fly"><kbd>W A S D</kbd><span>Свободный полёт</span></button><span id="height"><kbd>Q E</kbd>Высота</span><button id="reset"><kbd>R</kbd>Сбросить вид</button>
+</div></footer>
+<div id="touch"><button data-code="E" aria-label="Подняться">＋</button><button data-code="W" aria-label="Вперёд">↑</button><button data-code="Q" aria-label="Опуститься">−</button><button data-code="A" aria-label="Влево">←</button><button data-code="S" aria-label="Назад">↓</button><button data-code="D" aria-label="Вправо">→</button></div>
+<div id="timeline"><button id="pause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M6 4h3v16H6zM15 4h3v16h-3z"/></svg></button><span id="elapsed">00:00</span><input id="seek" aria-label="Позиция в автооблёте" type="range" min="0" max="53.99" step=".01" value="0"><span>00:54</span></div>
+<div id="note"></div>
+<dialog id="instructions"><div class="row"><h2>Управление</h2><button class="control" id="close" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></svg></button></div>
+<dl>
+<div class="row"><dt>Осмотреться</dt><dd>Потяните мышью</dd></div>
+<div class="row"><dt>Приблизиться</dt><dd>Колесо или два пальца</dd></div>
+<div class="row"><dt>Лететь</dt><dd><kbd>W A S D</kbd> / <kbd>↑ ← ↓ →</kbd></dd></div>
+<div class="row"><dt>Вверх и вниз</dt><dd><kbd>E</kbd> <kbd>Q</kbd></dd></div>
+<div class="row"><dt>Быстрее / медленнее</dt><dd><kbd>Shift</kbd> <kbd>C</kbd></dd></div>
+<div class="row"><dt>Перейти к локации</dt><dd><kbd>1</kbd> – <kbd>8</kbd></dd></div>
+<div class="row"><dt>Облёт / скрыть меню</dt><dd><kbd>Пробел</kbd> <kbd>H</kbd></dd></div>
+<div class="row"><dt>Вернуться на орбиту</dt><dd><kbd>1</kbd></dd></div>
+</dl>
+<h2>Изображение</h2><div class="options">
+<label for="quality">Качество</label><select id="quality"><option value="2">Высокое</option><option value="1">Среднее</option><option value="0">Быстродействие</option></select>
+<label for="sun">Свет на орбите</label><input id="sun" type="range" min="-180" max="180" value="0">
+</div>
+<p>Чтобы попасть внутрь, выберите «Шлюз» и летите вперёд через светлые ворота. Из ангара путь ведёт через коридор и мост в зал совета.</p>
+<p>Художественная реконструкция DS-1 по материалам Lucasfilm и ILM. Внутренний маршрут и масштаб перехода условны.</p>
+</dialog><div id="boot"><div><b>DS–1</b><div><span>Подготовка станции</span></div><hr></div></div>
+
+<!--
+The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+-->
+<script src="./app.js"></script></body></html>

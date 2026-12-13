@@ -1,0 +1,15 @@
+{
+  "dependencies": {
+    "esbuild": "^0.25.12",
+    "playwright-core": "^1.56.1",
+    "three": "^0.180.0"
+  },
+  "name": "ds1-orbit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node assemble.cjs",
+    "build:web": "node site-build.cjs",
+    "test": "node check.cjs"
+  }
+}

@@ -1,0 +1,3 @@
+const {chromium}=require("playwright-core");
+const opts={executablePath:"C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",headless:true,args:['--enable-gpu','--use-angle=d3d11','--disable-background-networking','--no-first-run','--disable-sync','--disable-background-timer-throttling']};module.exports={chromium,opts};
+if(require.main===module)(async()=>{let b=await chromium.launch(opts),p=await b.newPage();console.log(await p.evaluate(()=>{let gl=document.createElement("canvas").getContext("webgl2");return gl&&gl.getParameter(gl.getExtension("WEBGL_debug_renderer_info").UNMASKED_RENDERER_WEBGL)}));await b.close()})()
